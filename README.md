@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# KodAI Chat
 
-## Getting Started
+A full-stack AI Chat Application built with Next.js 14 (App Router), TypeScript, Tailwind CSS, and Groq.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- ChatGPT-like interface with clean, modern UI
+- Real-time chat with AI using Groq (Llama 3.1)
+- Conversation history maintained in session
+- Typing indicator while waiting for responses
+- Responsive design (mobile friendly)
+- Error handling for API and validation errors
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **Clone and install dependencies**
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   ```bash
+   npm install
+   ```
 
-## Learn More
+2. **Configure environment variables**
 
-To learn more about Next.js, take a look at the following resources:
+   Copy the example env file and add your Groq API key:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   ```bash
+   # Unix / Mac / Git Bash
+   cp .env.example .env.local
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   # Windows (PowerShell)
+   Copy-Item .env.example .env.local
+   ```
 
-## Deploy on Vercel
+   Edit `.env.local` and set your Groq API key:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+   ```
+   GROQ_API_KEY=gsk_your-actual-key-here
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+   Get your API key at [Groq Console](https://console.groq.com/keys).
+
+3. **Run development server**
+
+   ```bash
+   npm run dev
+   ```
+
+   Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Scripts
+
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run start` - Start production server
+- `npm run lint` - Run ESLint
+
+## Deployment (Vercel)
+
+1. Push your code to GitHub and import the project in [Vercel](https://vercel.com).
+2. Add the `GROQ_API_KEY` environment variable in your Vercel project settings (Settings → Environment Variables).
+3. Deploy. Next.js 14 works out of the box with Vercel.
